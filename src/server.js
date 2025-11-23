@@ -1,8 +1,6 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import path from "path";
-import { fileURLToPath } from "url";
 import pool from "./db/connection.js";
 
 // Importar rutas
@@ -16,17 +14,6 @@ dotenv.config();
 const app = express();
 app.use(cors());
 app.use(express.json());
-
-// ==========================
-// 🔹 Configurar rutas absolutas
-// ==========================
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// ==========================
-// 🔹 SERVIR IMAGENES DEL FRONT
-// ==========================
-app.use("/img", express.static(path.join(process.cwd(), "../front/img")));
 
 // ==========================
 // 🔹 Rutas API
@@ -68,5 +55,9 @@ if (process.env.NODE_ENV !== "test") {
 }
 
 export default app;
+
+
+export default app;
+
 
 
